@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tablero comparativo sobre financiación electoral y votos en las elecciones presidenciales de Colombia 2026.">
+  <title>Campañas presidenciales 2026 | Gasto y votos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span>Gasto y votos</div>
+      <nav aria-label="Navegación principal">
+        <a href="#comparacion">Comparación</a>
+        <a href="#hallazgos">Hallazgos</a>
+        <a href="#metodologia">Metodología</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell">
+        <p class="eyebrow">Financiación electoral · Colombia 2026</p>
+        <h1 id="site-title"></h1>
+        <p class="lede" id="site-subtitle"></p>
+        <div class="meta-line">
+          <span><strong>Finanzas:</strong> <span id="financial-cutoff"></span></span>
+          <span><strong>Votación:</strong> <span id="vote-cutoff"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell" aria-label="Indicadores generales">
+      <div class="metric-grid" id="hero-metrics"></div>
+    </section>
+
+    <section class="section" id="comparacion">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>Tres campañas, tres escalas de gasto</h2>
+          <p>La comparación permite leer simultáneamente el volumen de recursos reportados, la votación obtenida y el rendimiento electoral del gasto.</p>
+        </div>
+        <div class="candidate-cards" id="candidate-cards"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>Explora los indicadores</h2>
+          <p>Selecciona una métrica para comparar las candidaturas. Los valores se actualizan automáticamente.</p>
+        </div>
+        <div class="controls" aria-label="Selector de métrica">
+          <button type="button" data-metric="costPerVote" class="active">Gasto por voto</button>
+          <button type="button" data-metric="propagandaPerVote">Propaganda por voto</button>
+          <button type="button" data-metric="spend">Gasto total</button>
+          <button type="button" data-metric="votes">Votos</button>
+        </div>
+        <article class="chart-card">
+          <div class="chart-top">
+            <h3 id="ranking-title"></h3>
+            <span id="ranking-helper"></span>
+          </div>
+          <div id="ranking-bars"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>¿En qué se gastaron los recursos?</h2>
+          <p>Detalle por categorías contables reportadas en los formularios financieros disponibles.</p>
+        </div>
+        <div class="breakdown-grid" id="breakdown"></div>
+      </div>
+    </section>
+
+    <section class="section" id="hallazgos">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>Lecturas principales</h2>
+          <p>Hallazgos descriptivos para comunicar los datos sin confundir correlación con causalidad.</p>
+        </div>
+        <div class="findings-grid" id="findings"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-heading">
+          <h2>Tabla comparativa</h2>
+          <p>Una vista consolidada para revisión técnica, descarga manual o validación editorial.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidatura</th>
+                <th>Votos</th>
+                <th>Participación</th>
+                <th>Gasto total</th>
+                <th>Propaganda</th>
+                <th>Gasto por voto</th>
+                <th>Propaganda por voto</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metodologia">
+      <div class="shell">
+        <article class="method-card">
+          <h3>Metodología y fuentes</h3>
+          <p id="method-note"></p>
+          <ul class="sources-list" id="sources-list"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      Prototipo estático para revisión · <span id="year"></span>. El archivo <code>data.js</code> centraliza los valores para facilitar actualizaciones.
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
